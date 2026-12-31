@@ -1,0 +1,119 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\Mo}{\mu_n}
+
+\title[Complementary facets and the LCP degree]{Complementary facets and the degree of linear complementarity maps:\\ a proof of two conjectures of W.~D.~Morris Jr.}
+\author{Laughing Bear}
+\address{Independent researcher. ORCID: 0009-0000-5554-3174}
+\date{December 31, 2026}
+\subjclass[2020]{Primary 90C33; Secondary 52B05, 55M25, 13F55}
+\keywords{linear complementarity problem, degree, simplicial polytope, complementary facets, face ring, hard Lefschetz theorem}
+\hypersetup{pdftitle={Complementary facets and the degree of linear complementarity maps}, pdfauthor={Laughing Bear}}
+
+\emergencystretch=1em
+\begin{document}
+\begin{abstract}
+Label the $2n$ vertices of a simplicial $(n-1)$-polytope $s_1,t_1,\dots,s_n,t_n$, and call a facet complementary if no two of its vertices have the same index. We prove that there are at most $n\binom{n-1}{\lfloor(n-1)/2\rfloor}$ complementary facets, as conjectured by W.~D.~Morris Jr. It follows that the degree of an $n\times n$ linear complementarity map is at most $\binom{n-1}{\lfloor(n-1)/2\rfloor}$ in absolute value, which was also his conjecture. Both bounds are attained. The proof uses the face ring of the polytope and the hard Lefschetz theorem.
+\end{abstract}
+\maketitle
+
+\section{The two conjectures}
+Put $\Mo=\binom{n-1}{\lfloor (n-1)/2\rfloor}$. Let $y_i^+,y_i^-$ $(1\le i\le n)$ be vectors of $\R^n$ such that for every choice of signs $s\in\{+,-\}^n$ the convex hull of $y_1^{s_1},\dots,y_n^{s_n}$ misses $0$. The piecewise linear map of the boundary of the $n$-dimensional cross-polytope with $\pm e_i\mapsto y_i^\pm$, divided by its norm, is then a map of $(n-1)$-spheres; let $D$ be its degree. A linear complementarity map $x\mapsto x^+-Mx^-$ is the case $y_i^+=e_i$, $y_i^-=-Me_i$, and the condition says that $M$ is an $R_0$-matrix.
+
+\begin{conjecture}[Morris 1990 \cite{Morris90}; see {\cite[Section 6.8]{CPS}}]\label{conj:deg}
+The degree of an $n\times n$ linear complementarity map is at most $\Mo$ in absolute value.
+\end{conjecture}
+Morris gave matrices attaining $\Mo$. By the upper bound $3\cdot2^{n-4}$ for $n\ge4$ recorded in \cite[Section 6.8]{CPS} and the small cases, the conjecture was known for $n\le5$. The general bound $2^{-n}\binom{2n}n$ of \cite{Bear} improves on $3\cdot2^{n-4}$ from $n=9$ on.
+
+Let $P$ be a simplicial $(n-1)$-polytope with $2n$ vertices $s_1,\dots,s_n,t_1,\dots,t_n$. A face of $P$ is \emph{complementary} if its vertices all have different indices.
+
+\begin{conjecture}[{\cite[p.~295]{Morris92}}; attributed to \cite{Morris90} on p.~293]\label{conj:facets}
+$P$ has at most $n\Mo$ complementary facets.
+\end{conjecture}
+In \cite{Morris92} it is shown that the bound of Conjecture~\ref{conj:facets} is attained, and it is proved when every face of $P$ is complementary (Theorem~3.1) and when exactly one edge of $P$ is not complementary (Theorem~3.3). There it is also recorded that a bound on the number of complementary facets gives a bound on the degree. We have not read \cite{Morris90}; what we say about its contents follows \cite{CPS,Morris92}. We found no earlier proof of either conjecture for general $n$; MathSciNet and zbMATH were not searched.
+
+\section{Results}
+\begin{theorem}\label{thm:facets}
+Conjecture~\ref{conj:facets} holds. More generally, let $p_i^+,p_i^-$ $(1\le i\le n)$ be $2n$ points of $\R^{n-1}$, any $n$ of them affinely independent, and $P$ their convex hull. Then at most $n\Mo$ facets of $P$ contain no pair $p_i^+,p_i^-$.
+\end{theorem}
+\begin{corollary}\label{cor:deg}
+$|D|\le\Mo$, and this is attained for every $n$, also by linear complementarity maps. In particular Conjecture~\ref{conj:deg} holds.
+\end{corollary}
+The second statement of Theorem~\ref{thm:facets} contains Conjecture~\ref{conj:facets}: the vertices of a simplicial polytope can be moved slightly into general position without changing which sets are facets.
+
+\subsection*{Relation to \cite{Morris92}}
+Morris applies Stanley's face ring method \cite{Stanley75} to the complex of complementary faces of $P$. This needs the complex to be Cohen--Macaulay, or a ball, and he writes (p.~297): ``If $P$ has more than one edge with both vertices of the same subscript, then it is not obvious how to apply these methods to the simplicial complex of complementary faces of $P$.'' The difference here is that nothing of this kind is needed about the complex. The number of its facets is at most the dimension of a ring $R$ (step~1 below). That ring is a quotient of a quotient of the face ring of the cross-polytope, which is Cohen--Macaulay whatever $P$ is; this bounds its lower degrees (step~2). It is also a quotient of the ring of $P$, to which hard Lefschetz applies; this bounds its upper degrees (step~3). So any number of non-complementary edges is allowed. The numbers themselves are Morris's: the bounds $T_i$ of step~2 are the count in \cite[Lemma~3.2]{Morris92}, and $T_{\min(i,n-1-i)}$ is the $h$-vector of his extremal polytopes \cite[Lemma~2.2]{Morris92}. Step~3 does the work which the Dehn--Sommerville equations do in his Theorem~3.1, and an inequality of Barnette, Kleinschmidt and Lee in his Theorem~3.3.
+
+\section{Proof of Theorem~\ref{thm:facets}}
+For $n=1$ there is nothing to prove, so let $n\ge2$ and $d=n-1$. The statement depends only on which sets of points span facets of $P$, and this does not change under a small move of points in general position. So we may take all the points rational, even if they were not. Translate so that $0$ is inside $P$. Let $\Delta$ be the boundary complex of $P$, let $\R[\Delta]$ be its face ring, with a variable $x_v$ for each vertex, and let $\theta_r=\sum_v(p_v)_r\,x_v$ for $1\le r\le d$. Let $\Gamma\subseteq\Delta$ consist of the complementary faces, and put
+\[
+ R=\R[\Gamma]/(\theta)=\R[\Delta]/\big(\theta_1,\dots,\theta_d,\ x_{p_i^+}x_{p_i^-}\ (1\le i\le n)\big),
+\]
+where a product is omitted if one of the two points is not a vertex. We count the $(d-1)$-dimensional faces $f_{d-1}(\Gamma)$.
+
+\subsection*{Step 1: $f_{d-1}(\Gamma)\le\dim R$}
+$\R[\Delta]$, and therefore $\R[\Gamma]$, is a finitely generated module over $\R[\theta_1,\dots,\theta_d]$ \cite[III.2.4]{StanleyCCA}. By the graded Nakayama lemma, homogeneous lifts of a basis of $R$ generate $\R[\Gamma]$ over this ring. So $\dim\R[\Gamma]_m\le\dim R\cdot\binom{m+d-1}{d-1}$ for all $m$. On the other hand, $\dim\R[\Gamma]_m$ is the sum of $\binom{m-1}{|F|-1}$ over the nonempty faces $F$ of $\Gamma$, so it is at least $f_{d-1}(\Gamma)\binom{m-1}{d-1}$. Divide and let $m\to\infty$.
+
+\subsection*{Step 2: $\dim R_i\le T_i=\sum_{j\le i}\binom nj$}
+Let $B=\R[z_1^+,z_1^-,\dots,z_n^+,z_n^-]/(z_1^+z_1^-,\dots,z_n^+z_n^-)$, with one variable for each of the $2n$ points. It is the face ring of the boundary of the $n$-dimensional cross-polytope: it is Cohen--Macaulay of Krull dimension $n$, with Hilbert series $\big((1+t)/(1-t)\big)^n$. Let $\eta_r=\sum(p_i^\pm)_r\,z_i^\pm$ $(r\le d)$, the sum over all $2n$ points, and $\eta_n=\sum z_i^\pm$. A facet of the cross-polytope consists of one point of each index. These are $n=d+1$ affinely independent points, so the matrix with columns $(p,1)$ is nonsingular. Hence $\eta_1,\dots,\eta_n$ is a linear system of parameters of $B$ \cite[III.2.4]{StanleyCCA}, and therefore a regular sequence. So $B/(\eta_1,\dots,\eta_d)$ has Hilbert series
+\[
+ (1-t)^d\Big(\frac{1+t}{1-t}\Big)^n=\frac{(1+t)^n}{1-t},
+\]
+with coefficients $T_i$. The map $B\to R$ sending $z_i^\pm$ to the variable of $p_i^\pm$ if this point is a vertex of $P$, and to $0$ otherwise, is well defined and surjective, and takes $\eta_r$ to $\theta_r=0$ for $r\le d$. So $R_i$ is a quotient of $\big(B/(\eta_1,\dots,\eta_d)\big)_i$.
+
+\subsection*{Step 3: $\dim R_{d-i}\le\dim R_i$ for $i\le d/2$}
+Let $H=\R[\Delta]/(\theta)$ and $\omega=\sum_vx_v$. We use the hard Lefschetz theorem in the following form \cite{Stanley80}: if $P$ is a simplicial $d$-polytope with rational vertices and $0$ in its interior, and $H$, $\theta$, $\omega$ are as above, then multiplication by $\omega^{d-2i}$ is an isomorphism $H_i\to H_{d-i}$ for $0\le i\le d/2$. (Here $H$ is the cohomology ring of the projective toric variety of the fan of cones over the faces of $P$, and $\omega$ is an ample class, because the function which is linear on these cones and equal to $1$ at every vertex is strictly convex. McMullen \cite{McMullen} later gave a proof within convex geometry which does not need rational vertices; our reduction to rational points makes this unnecessary.) Now $R$ is the quotient of $H$ by a homogeneous ideal. An element of $R_{d-i}$ lifts to $H_{d-i}$, where it equals $\omega^{d-2i}a$ with $a\in H_i$. So $\omega^{d-2i}\colon R_i\to R_{d-i}$ is surjective.
+
+\subsection*{Conclusion}
+$R_i=0$ for $i>d$, and by steps 2 and 3, $\dim R_i\le T_{\min(i,d-i)}$. So by step 1,
+\[
+ f_{d-1}(\Gamma)\le\sum_{i=0}^{n-1}T_{\min(i,\,n-1-i)} .
+\]
+The term $\binom nj$ occurs for the $i$ with $j\le i\le n-1-j$, that is $n-2j$ times if $j<n/2$. Since $(n-2j)\binom nj=n\big[\binom{n-1}j-\binom{n-1}{j-1}\big]$, the sum telescopes to $n\binom{n-1}{\lfloor(n-1)/2\rfloor}$. \qed
+
+\section{Proof of Corollary~\ref{cor:deg}}
+That a bound on the number of complementary facets gives a bound on the degree was shown in \cite{Morris90}, see \cite[p.~293]{Morris92}. We give a proof for completeness.
+The case $n=1$ is clear. The condition on the $y$'s is open and $D$ is locally constant on the set it describes, so we may assume that any $n$ of the $2n$ vectors are linearly independent. For each index $l$ let $\mathcal C_l$ be the family of sets $\{y_l^+,y_l^-\}\cup\{y_i^{s_i}:i\ne l\}$ which have a linear dependency with all coefficients positive, and let $A=\sum_l|\mathcal C_l|$.
+
+\emph{First, $n|D|\le A$.} Put $u=-y_l^-$. By general position $u$ is on the boundary of no cone $\cone(y_1^{s_1},\dots,y_n^{s_n})$. So $D$ is a sum of signs $\pm1$ over the $s$ whose cone contains $u$. For such $s$ write $u=\sum a_iy_i^{s_i}$ with all $a_i>0$. If $s_l=-$ we get a nontrivial relation among $n$ of the vectors, which is impossible. So $s_l=+$, and $y_l^-+\sum a_iy_i^{s_i}=0$ shows that the corresponding set lies in $\mathcal C_l$. Different $s$ give different sets. Hence $|D|\le|\mathcal C_l|$ for every $l$.
+
+\emph{Second, $A$ counts facets.} If $A=0$ we are done. A set of $\mathcal C_l$ contains a basis and is positively dependent, so it spans $\R^n$ with nonnegative coefficients. It follows that all $2n$ vectors have a dependency with all coefficients positive. Rescaling the vectors by positive factors changes neither $D$ nor the families, so we may assume that $\sum y_i^\pm=0$. The linear dependencies $c\in\R^{2n}$ of the $2n$ vectors form a space of dimension $n$ containing $(1,\dots,1)$. Take a basis $1,b_1,\dots,b_d$ of it and let $p_i^\pm\in\R^d$ have as coordinates the entries of $b_1,\dots,b_d$ at $y_i^\pm$. Then the dependencies are exactly the vectors of values $\big(h(p_i^\pm)\big)$ of affine functions $h$ on $\R^d$ (Gale duality). No $n$ of the points lie on a hyperplane, since an $h\ne0$ vanishing on them would give a dependency of at most $n$ of the vectors. A set $T$ of $n+1$ vectors has a positive dependency with support $T$ exactly when some affine $h$ is zero at the other $d=n-1$ points and positive on the points of $T$, that is, when those other points span a facet of $P=\conv\{p_i^\pm\}$. For $T\in\mathcal C_l$ the other points are one of $p_i^+,p_i^-$ for each $i\ne l$. Hence $A$ is the number of facets of $P$ containing no pair $p_i^+,p_i^-$, and Theorem~\ref{thm:facets} gives $n|D|\le A\le n\Mo$.
+
+\emph{Sharpness.} Let $d_i=e_i\in\R^{n-1}$ for $i<n$ and $d_n=-(e_1+\dots+e_{n-1})$. Put $m=\lfloor(n-1)/2\rfloor$, $c=(m+\frac12)/n$, $y_i^+=(d_i,c)$, $y_i^-=(d_i,c-1)$ and $u=(0,\dots,0,1)$. For a choice $s$ with $k$ minus signs, a relation $\sum\lambda_iy_i^{s_i}=u$ forces all $\lambda_i$ to be equal, and then $\lambda(nc-k)=1$. So the cone of $s$ contains $u$ in its interior exactly when $k\le m$, and it never contains $u$ on its boundary. The determinant of $y_1^{s_1},\dots,y_n^{s_n}$ is a fixed nonzero multiple of $nc-k\ne0$, so the condition on the $y$'s holds. The sign of the facet in the degree is $(-1)^k$ times the sign of this determinant, up to one overall sign. Therefore
+\[
+ |D|=\Big|\sum_{k\le m}(-1)^k\binom nk\Big|=\binom{n-1}m=\Mo.
+\]
+Finally, $y_1^+,\dots,y_n^+$ form a basis, so in this basis the example is a linear complementarity map. \qed
+
+\section*{Use of AI}
+The author posed the problem and directed the investigation, which was carried out with AI systems. The reduction from the degree to complementary facets is due to Morris \cite{Morris90,Morris92}. It was found again during this work, after an analysis of the conjecture through two affine cuts of the cube which GPT Pro (OpenAI) gave in answer to a brief drafted by the AI assistant Claude (Anthropic). The face ring argument and the Lefschetz step are Claude's, and Claude drafted the text. The proof and the text were read by separate Claude sessions which had not written them. No human has checked the proofs.
+
+\section*{Program}
+The ancillary file \texttt{anc/check.py} tests, on random examples with $n\le6$ and in exact arithmetic (ring ranks modulo a prime), the count of facets and the inequalities of the three steps. It is not part of the proof. It was written by a Claude session which had not found the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Bear} Laughing Bear, \emph{An $h$-vector bound for the degree of vertex maps of simplicial polytopes, in every dimension}, preprint, hexagon:2612.12889, 2026.
+\bibitem{CPS} R.~W.~Cottle, J.-S.~Pang and R.~E.~Stone, \emph{The linear complementarity problem}, Academic Press, 1992.
+\bibitem{McMullen} P.~McMullen, \emph{On simple polytopes}, Invent. Math. \textbf{113} (1993), 419--444.
+\bibitem{Morris90} W.~D.~Morris Jr., \emph{On the maximum degree of an LCP map}, Math. Oper. Res. \textbf{15} (1990), 423--429.
+\bibitem{Morris92} W.~D.~Morris Jr., \emph{The maximum number of complementary facets of a simplicial polytope}, Discrete Appl. Math. \textbf{36} (1992), 293--298.
+\bibitem{Stanley75} R.~P.~Stanley, \emph{The upper bound conjecture and Cohen--Macaulay rings}, Studies in Appl. Math. \textbf{54} (1975), 135--142.
+\bibitem{Stanley80} R.~P.~Stanley, \emph{The number of faces of a simplicial convex polytope}, Adv. in Math. \textbf{35} (1980), 236--238.
+\bibitem{StanleyCCA} R.~P.~Stanley, \emph{Combinatorics and commutative algebra}, 2nd ed., Birkh\"auser, 1996.
+\end{thebibliography}
+\end{document}

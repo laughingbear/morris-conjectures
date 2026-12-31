@@ -1,0 +1,5 @@
+2 bound 2 {'cases': 200, 'bad': 0, 'maxA': 2, 'maxD': 1, 'with_twin_edge': 0, 'with_hidden': 200}
+3 bound 6 {'cases': 300, 'bad': 0, 'maxA': 6, 'maxD': 2, 'with_twin_edge': 238, 'with_hidden': 132}
+4 bound 12 {'cases': 300, 'bad': 0, 'maxA': 12, 'maxD': 2, 'with_twin_edge': 297, 'with_hidden': 70}
+5 bound 30 {'cases': 80, 'bad': 0, 'maxA': 20, 'maxD': 3, 'with_twin_edge': 80, 'with_hidden': 9}
+6 bound 60 {'cases': 12, 'bad': 0, 'maxA': 26, 'maxD': 2, 'with_twin_edge': 12, 'with_hidden': 0}
